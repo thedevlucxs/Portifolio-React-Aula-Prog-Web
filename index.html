@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Pessoal em React</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-body">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="text/babel">
+        const { useEffect, useState } = React;
+
+        function App() {
+            const [theme, setTheme] = useState('light');
+
+            useEffect(() => {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            }, [theme]);
+
+            const skills = ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Git/GitHub', 'React', 'Vite', 'Java'];
+            const projects = [
+                {
+                    title: 'Trainee Front-End Emakers',
+                    tags: ['React', 'Vite', 'SPA'],
+                    description: 'SPA de loja de jogos com navegação entre telas, componentes reutilizáveis e interface responsiva.',
+                    bullets: ['Login, cadastro e recuperação de senha', 'Carrosséis dinâmicos', 'Navbar e footer reutilizáveis'],
+                    repo: 'https://github.com/thedevlucxs/Trainee-FrontEnd-Emakers'
+                },
+                {
+                    title: 'Snake Game',
+                    tags: ['HTML', 'CSS', 'JavaScript'],
+                    description: 'Jogo da cobrinha com pontuação, recorde salvo no navegador e estados de jogo.',
+                    bullets: ['Controle por teclado', 'LocalStorage para recorde', 'Velocidade progressiva'],
+                    repo: 'https://github.com/thedevlucxs/Snake-Game-com-HTML-CSS-e-JS'
+                },
+                {
+                    title: 'Tales From The Dungeon',
+                    tags: ['Java', 'OO'],
+                    description: 'Jogo em Java com Greenfoot para praticar orientação a objetos e design baseado em responsabilidade.',
+                    bullets: ['Conceitos de OO', 'Herança, composição e encapsulamento', 'Estrutura modular'],
+                    repo: 'https://github.com/thedevlucxs/projeto-final-ipoo'
+                }
+            ];
+
+            return (
+                <>
+                    <nav className="navbar navbar-expand-lg border-bottom bg-body sticky-top">
+                        <div className="container">
+                            <a className="navbar-brand fw-semibold" href="#top">
+                                <i className="fa-solid fa-code me-2"></i>Meu Portfólio
+                            </a>
+                            <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+                                <span className="navbar-toggler-icon"></span>
+                            </button>
+                            <div className="collapse navbar-collapse" id="navContent">
+                                <ul className="navbar-nav ms-auto gap-lg-1">
+                                    <li className="nav-item"><a className="nav-link" href="#sobre">Sobre</a></li>
+                                    <li className="nav-item"><a className="nav-link" href="#habilidades">Habilidades</a></li>
+                                    <li className="nav-item"><a className="nav-link" href="#projetos">Projetos</a></li>
+                                    <li className="nav-item"><a className="nav-link" href="#interesses">Interesses</a></li>
+                                    <li className="nav-item"><a className="nav-link" href="#contato">Contato</a></li>
+                                </ul>
+                                <div className="ms-lg-3 d-flex align-items-center gap-2 py-2 py-lg-0">
+                                    <span className="small text-secondary d-none d-lg-inline">Tema</span>
+                                    <button id="themeToggle" className="btn btn-outline-secondary btn-sm" type="button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+                                        <i className={theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'}></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <header id="top" className="py-5">
+                        <div className="container">
+                            <div className="row align-items-center g-4">
+                                <div className="col-12 col-lg-4 text-center">
+                                    <img className="profile-img shadow-sm" src="../page/assets/img/foto.svg" alt="Foto de perfil" />
+                                    <div className="mt-3">
+                                        <span className="badge text-bg-primary me-1">Sistemas de Informação</span>
+                                        <span className="badge text-bg-secondary">UFLA</span>
+                                    </div>
+                                </div>
+                                <div className="col-12 col-lg-8">
+                                    <h1 className="display-6 fw-semibold mb-3">Olá! Eu sou <span className="text-primary">Lucas da Silva Rosa</span></h1>
+                                    <p className="lead text-secondary mb-4">Desenvolvedor front-end focado em criar interfaces responsivas, acessíveis e com boa experiência de uso.</p>
+                                    <div className="d-flex flex-wrap gap-2">
+                                        <a className="btn btn-primary" href="#projetos"><i className="fa-solid fa-diagram-project me-2"></i>Ver projetos</a>
+                                        <a className="btn btn-outline-primary" href="#contato"><i className="fa-solid fa-envelope me-2"></i>Contato</a>
+                                        <a className="btn btn-outline-secondary" href="https://github.com/thedevlucxs" target="_blank" rel="noreferrer"><i className="fa-brands fa-github me-2"></i>GitHub</a>
+                                        <a className="btn btn-outline-secondary" href="https://www.linkedin.com/in/dev-lucxs/" target="_blank" rel="noreferrer"><i className="fa-brands fa-linkedin me-2"></i>LinkedIn</a>
+                                    </div>
+                                    <hr className="my-4" />
+                                    <div className="row g-3">
+                                        <div className="col-12 col-md-6">
+                                            <div className="p-3 rounded-3 border bg-body-tertiary">
+                                                <div className="d-flex align-items-center gap-2 mb-2">
+                                                    <i className="fa-solid fa-graduation-cap text-primary"></i>
+                                                    <strong>Perfil</strong>
+                                                </div>
+                                                <p className="mb-0 text-secondary">Desenvolvedor front-end com foco em HTML, CSS, JavaScript e Bootstrap.</p>
+                                            </div>
+                                        </div>
+                                        <div className="col-12 col-md-6">
+                                            <div className="p-3 rounded-3 border bg-body-tertiary">
+                                                <div className="d-flex align-items-center gap-2 mb-2">
+                                                    <i className="fa-solid fa-bullseye text-primary"></i>
+                                                    <strong>Foco</strong>
+                                                </div>
+                                                <p className="mb-0 text-secondary">Construir interfaces limpas, rápidas e consistentes para projetos web.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="pb-5">
+                        <section id="sobre" className="py-4">
+                            <div className="container">
+                                <div className="mb-3">
+                                    <h2 className="h4 mb-1">Sobre</h2>
+                                    <p className="text-secondary mb-0">Uma breve apresentação profissional e do que eu desenvolvo.</p>
+                                </div>
+                                <div className="row g-4">
+                                    <div className="col-12 col-lg-7">
+                                        <div className="card shadow-sm">
+                                            <div className="card-body">
+                                                <p className="mb-2">Trabalho com desenvolvimento front-end e gosto de transformar ideias em interfaces funcionais e responsivas.</p>
+                                                <p className="mb-0 text-secondary">Nesta página, apresento minhas habilidades, projetos e formas de contato.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-lg-5">
+                                        <div className="card shadow-sm">
+                                            <div className="card-body">
+                                                <h3 className="h6 mb-3">Informações rápidas</h3>
+                                                <ul className="list-unstyled mb-0">
+                                                    <li className="d-flex gap-2 mb-2"><i className="fa-solid fa-location-dot text-primary mt-1"></i><div><strong>Cidade:</strong> Lavras/MG</div></li>
+                                                    <li className="d-flex gap-2 align-items-start mb-2"><i className="fa-solid fa-language mt-1 text-primary"></i><div><strong>Idiomas:</strong> Português, Inglês (intermediário)</div></li>
+                                                    <li className="d-flex gap-2"><i className="fa-solid fa-laptop-code text-primary mt-1"></i><div><strong>Área:</strong> Desenvolvimento Web</div></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="habilidades" className="py-4">
+                            <div className="container">
+                                <div className="section-title">
+                                    <h2 className="h4 mb-1">Habilidades</h2>
+                                    <p className="text-secondary mb-0">Tecnologias e competências que uso no dia a dia.</p>
+                                </div>
+                                <div className="row g-4 mt-1">
+                                    <div className="col-12 col-lg-6">
+                                        <div className="card shadow-sm h-100">
+                                            <div className="card-body">
+                                                <h3 className="h6">Tecnologias</h3>
+                                                <div className="d-flex flex-wrap gap-2">
+                                                    {skills.map((skill) => <span key={skill} className={`badge rounded-pill ${skill === 'HTML' || skill === 'CSS' || skill === 'JavaScript' ? 'text-bg-primary' : 'text-bg-secondary'}`}>{skill}</span>)}
+                                                </div>
+                                                <hr />
+                                                <h3 className="h6">Competências</h3>
+                                                <ul className="mb-0">
+                                                    <li>Construção de interfaces responsivas</li>
+                                                    <li>Componentização com React</li>
+                                                    <li>Manipulação do DOM e eventos</li>
+                                                    <li>Organização de projetos e versionamento</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-lg-6">
+                                        <div className="card shadow-sm h-100">
+                                            <div className="card-body">
+                                                <h3 className="h6">Nível de familiaridade (exemplo)</h3>
+                                                <div className="mb-3">
+                                                    <div className="d-flex justify-content-between"><span>HTML</span><span className="text-secondary small">Intermediário</span></div>
+                                                    <div className="progress" role="progressbar" aria-label="HTML" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: '70%' }}></div></div>
+                                                </div>
+                                                <div className="mb-3">
+                                                    <div className="d-flex justify-content-between"><span>CSS</span><span className="text-secondary small">Básico-Intermediário</span></div>
+                                                    <div className="progress" role="progressbar" aria-label="CSS" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: '55%' }}></div></div>
+                                                </div>
+                                                <div className="mb-0">
+                                                    <div className="d-flex justify-content-between"><span>JavaScript</span><span className="text-secondary small">Intermediário</span></div>
+                                                    <div className="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: '65%' }}></div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="projetos" className="py-4">
+                            <div className="container">
+                                <div className="section-title">
+                                    <h2 className="h4 mb-1">Projetos</h2>
+                                    <p className="text-secondary mb-0">Alguns trabalhos e interfaces que eu já construí.</p>
+                                </div>
+                                <div className="row g-4 mt-1">
+                                    {projects.map((project) => (
+                                        <div className="col-12 col-md-6 col-lg-4" key={project.title}>
+                                            <div className="card shadow-sm h-100">
+                                                <div className="card-body d-flex flex-column">
+                                                    <div className="d-flex align-items-start justify-content-between gap-2 flex-wrap">
+                                                        <h3 className="h6 mb-1">{project.title}</h3>
+                                                        <div className="d-flex flex-wrap gap-2">
+                                                            {project.tags.map((tag) => <span key={tag} className="badge text-bg-secondary">{tag}</span>)}
+                                                        </div>
+                                                    </div>
+                                                    <p className="text-secondary small">{project.description}</p>
+                                                    <ul className="small mb-4">
+                                                        {project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                                                    </ul>
+                                                    <div className="mt-auto d-flex gap-2">
+                                                        <a className="btn btn-sm btn-outline-primary" href={project.repo} target="_blank" rel="noreferrer"><i className="fa-brands fa-github me-1"></i>Repositório</a>
+                                                        <a className="btn btn-sm btn-primary" href={project.repo} target="_blank" rel="noreferrer"><i className="fa-solid fa-arrow-up-right-from-square me-1"></i>Demo</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="interesses" className="py-4">
+                            <div className="container">
+                                <div className="section-title">
+                                    <h2 className="h4 mb-1">Interesses</h2>
+                                    <p className="text-secondary mb-0">Áreas que eu gosto de atuar e evoluir.</p>
+                                </div>
+                                <div className="row g-4 mt-1">
+                                    <div className="col-12 col-lg-6">
+                                        <div className="card shadow-sm h-100">
+                                            <div className="card-body">
+                                                <ul className="mb-0">
+                                                    <li>React e Vite</li>
+                                                    <li>HTML, CSS e JavaScript</li>
+                                                    <li>Bootstrap e acessibilidade</li>
+                                                    <li>Jogo em Java com OO</li>
+                                                    <li>Interfaces responsivas</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-lg-6">
+                                        <div className="card shadow-sm h-100">
+                                            <div className="card-body">
+                                                <h3 className="h6">Atividades</h3>
+                                                <p className="text-secondary mb-2">Gosto de testar ideias, ajustar detalhes visuais e melhorar a experiência do usuário em interfaces e jogos.</p>
+                                                <div className="d-flex flex-wrap gap-2">
+                                                    <span className="badge text-bg-light border"><i className="fa-solid fa-book me-1"></i>Estudos</span>
+                                                    <span className="badge text-bg-light border"><i className="fa-solid fa-people-group me-1"></i>Trabalho em equipe</span>
+                                                    <span className="badge text-bg-light border"><i className="fa-solid fa-terminal me-1"></i>Projetos práticos</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="contato" className="py-4">
+                            <div className="container">
+                                <div className="section-title">
+                                    <h2 className="h4 mb-1">Contato</h2>
+                                    <p className="text-secondary mb-0">Como falar comigo.</p>
+                                </div>
+                                <div className="row g-4 mt-1">
+                                    <div className="col-12">
+                                        <div className="card shadow-sm">
+                                            <div className="card-body">
+                                                <h3 className="h6 mb-3">Fale comigo</h3>
+                                                <ul className="list-unstyled mb-0">
+                                                    <li className="d-flex gap-2 align-items-center mb-2"><i className="fa-solid fa-envelope text-primary"></i><span>dev.lucxs@gmail.com</span></li>
+                                                    <li className="d-flex gap-2 align-items-center mb-2"><i className="fa-brands fa-github text-primary"></i><a className="link-underline link-underline-opacity-0" href="https://github.com/thedevlucxs" target="_blank" rel="noreferrer">github.com/thedevlucxs</a></li>
+                                                    <li className="d-flex gap-2 align-items-center"><i className="fa-brands fa-linkedin text-primary"></i><a className="link-underline link-underline-opacity-0" href="https://www.linkedin.com/in/dev-lucxs/" target="_blank" rel="noreferrer">linkedin.com/in/dev-lucxs</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+
+                    <footer className="border-top py-4">
+                        <div className="container d-flex flex-column flex-md-row justify-content-between gap-2">
+                            <small className="text-secondary">© 2026 Página Pessoal — Lucas da Silva Rosa</small>
+                            <small className="text-secondary">Feito com HTML, Bootstrap, CSS e JavaScript</small>
+                        </div>
+                    </footer>
+                </>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
